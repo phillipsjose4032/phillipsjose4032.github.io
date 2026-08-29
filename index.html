@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <title>www.91@.com_沉浸式听漫_二次元配音精选</title>
+    <meta name="description" content="www.91@.com将静态漫画与专业配音完美融合，打造沉浸式听漫体验。平台收录千部国漫日漫作品，覆盖热血、恋爱、悬疑等题材，高清画质搭配声优演绎，让每次翻页充满声音魅力。精选人气声优阵容，支持离线下载与多端同步，随时随地享受www.91@.com乐趣。立即开启听漫之旅！">
+    <meta name="keywords" content="www.91@.com,漫画配音,有声读物,二次元,广播剧,听漫画,漫画解说">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ========== 全站CSS变量与基础样式 ========== */
+        :root {
+            --primary: #D946EF;
+            --primary-light: #F0ABFC;
+            --primary-dark: #A21CAF;
+            --secondary: #FBBF24;
+            --secondary-light: #FDE68A;
+            --bg: #170F1E;
+            --bg-deep: #0E0A14;
+            --card-bg: rgba(255, 255, 255, 0.06);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --card-hover-border: rgba(217, 70, 239, 0.5);
+            --text: #F5F3FF;
+            --text-light: #C4B5FD;
+            --text-muted: #9CA3AF;
+            --radius-lg: 24px;
+            --radius-pill: 70px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+            --shadow-hover: 0 16px 48px rgba(217, 70, 239, 0.15);
+            --transition: all 0.3s ease;
+            --container-max: 1200px;
+            --nav-height: 72px;
+        }
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            font-size: 17px;
+            line-height: 1.9;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            animation: pageFadeIn 0.6s ease-out;
+        }
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* ========== 粒子背景 ========== */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+        /* ========== 固定导航栏 ========== */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 10, 20, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            height: var(--nav-height);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .logo-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: #fff;
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text);
+            white-space: nowrap;
+        }
+        .logo-text span {
+            color: var(--primary-light);
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        .nav-menu a {
+            font-size: 15px;
+            color: var(--text-light);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        .nav-menu a:hover {
+            color: var(--primary-light);
+        }
+        /* ========== Banner首屏 ========== */
+        .banner {
+            position: relative;
+            min-height: 600px;
+            height: 65vh;
+            background: linear-gradient(135deg, #1a0f2e 0%, #2d1b4e 40%, #170F1E 100%);
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .banner::before {
+            content: '';
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(217, 70, 239, 0.25), transparent 70%);
+            top: 15%;
+            left: 10%;
+            animation: glowPulse 4s ease-in-out infinite;
+        }
+        .banner::after {
+            content: '';
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.15), transparent 70%);
+            bottom: 10%;
+            right: 15%;
+            animation: glowPulse 6s ease-in-out infinite reverse;
+        }
+        @keyframes glowPulse {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: scale(1.15);
+                opacity: 1;
+            }
+        }
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+            width: 100%;
+        }
+        .banner-left {
+            padding-top: 30px;
+        }
+        .banner-tag {
+            display: inline-flex;
+            align-items: center;
+            background: #fff;
+            color: #1a0f2e;
+            border-radius: 999px;
+            padding: 6px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+        .banner-tag i {
+            margin-left: 8px;
+            font-size: 12px;
+        }
+        .banner h1 {
+            font-size: 46px;
+            font-weight: 900;
+            line-height: 1.3;
+            color: #fff;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+        .banner h1 span {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .banner-desc {
+            color: #b8b5cc;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 16px;
+            max-width: 90%;
+        }
+        .banner-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .banner-tags span {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 999px;
+            padding: 6px 16px;
+            font-size: 14px;
+            color: var(--text-light);
+            backdrop-filter: blur(5px);
+        }
+        .banner-btns {
+            display: flex;
+            gap: 16px;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(217, 70, 239, 0.35);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(217, 70, 239, 0.5);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            border-radius: 999px;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.14);
+            transform: translateY(-3px);
+        }
+        /* Banner 右栏显示器 */
+        .banner-right {
+            display: flex;
+            justify-content: center;
+        }
+        .monitor-window {
+            background: #0d0a14;
+            border-radius: 20px;
+            border: 2px solid #2a1a3a;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 80px rgba(217, 70, 239, 0.08);
+            width: 100%;
+            max-width: 420px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .monitor-topbar {
+            background: #1a1320;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .monitor-topbar .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .monitor-topbar .dot-red {
+            background: #ff5f57;
+        }
+        .monitor-topbar .dot-yellow {
+            background: #febc2e;
+        }
+        .monitor-topbar .dot-green {
+            background: #28c840;
+        }
+        .monitor-body {
+            display: grid;
+            grid-template-columns: 100px 1fr 110px;
+            gap: 0;
+            padding: 20px;
+        }
+        .monitor-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            padding-right: 14px;
+        }
+        .monitor-left .app-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        .monitor-left .app-icon svg {
+            width: 26px;
+            height: 26px;
+            fill: #fff;
+        }
+        .monitor-left .app-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+            text-align: center;
+        }
+        .monitor-left .app-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .monitor-center {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 10px;
+        }
+        .monitor-center svg {
+            width: 100px;
+            height: 100px;
+        }
+        .monitor-right {
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
+            padding-left: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+        }
+        .monitor-right .data-item {
+            text-align: left;
+        }
+        .monitor-right .data-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+        .monitor-right .data-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .monitor-right .data-value i {
+            font-size: 14px;
+            color: var(--secondary);
+        }
+        /* ========== 通用模块标题 ========== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .section-title h2 {
+            font-size: 34px;
+            font-weight: 900;
+            color: var(--text);
+            letter-spacing: 2px;
+        }
+        .section-title h2 span {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-top: 10px;
+        }
+        .section-divider {
+            width: 48px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 999px;
+            margin: 18px auto 0;
+        }
+        /* ========== 核心优势模块 ========== */
+        #section-advantage {
+            position: relative;
+            padding: 100px 0;
+            background: linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+            z-index: 1;
+        }
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .advantage-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-pill);
+            padding: 40px 36px;
+            text-align: center;
+            transition: var(--transition);
+            backdrop-filter: blur(12px);
+        }
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--card-hover-border);
+            box-shadow: var(--shadow-hover);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .advantage-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #fff;
+        }
+        .advantage-card h3 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+        .advantage-card p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+        /* ========== 精选视频模块 ========== */
+        #section-video {
+            padding: 100px 0;
+            background: var(--bg);
+            position: relative;
+            z-index: 1;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .video-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .video-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--card-hover-border);
+            box-shadow: var(--shadow-hover);
+        }
+        .video-thumbnail {
+            position: relative;
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+        .video-thumbnail .category-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(4px);
+            color: #fff;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
+        .play-btn i {
+            font-size: 18px;
+            color: #1a0f2e;
+            margin-left: 3px;
+        }
+        .video-card:hover .play-btn {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        .video-duration {
+            position: absolute;
+            bottom: 10px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        .video-info {
+            padding: 20px;
+        }
+        .video-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .video-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 48px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            margin-top: 14px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .video-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .video-tags {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .video-tags .tag {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-muted);
+            font-size: 12px;
+            padding: 3px 12px;
+            border-radius: 999px;
+        }
+        .video-tags .tag-video {
+            background: var(--primary);
+            color: #fff;
+            font-weight: 600;
+        }
+        /* ========== 相关资讯模块 ========== */
+        #section-news {
+            padding: 100px 0;
+            background: var(--bg-deep);
+            position: relative;
+            z-index: 1;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-lg);
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            min-height: 300px;
+            transition: var(--transition);
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--card-hover-border);
+            box-shadow: var(--shadow-hover);
+        }
+        .news-date {
+            font-size: 13px;
+            color: var(--primary-light);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .news-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 51px;
+            margin-bottom: 10px;
+        }
+        .news-excerpt {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex: 1;
+            margin-bottom: 16px;
+        }
+        .news-card .news-link {
+            margin-top: auto;
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .news-card .news-link:hover {
+            color: var(--primary-light);
+        }
+        /* ========== FAQ模块 ========== */
+        #section-faq {
+            padding: 100px 0;
+            background: var(--bg);
+            position: relative;
+            z-index: 1;
+        }
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .faq-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: var(--transition);
+        }
+        .faq-item:hover {
+            border-color: var(--card-hover-border);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary-light);
+            user-select: none;
+        }
+        .faq-question i {
+            font-size: 18px;
+            color: var(--primary);
+            width: 24px;
+            text-align: center;
+        }
+        .faq-question .faq-arrow {
+            margin-left: auto;
+            font-size: 14px;
+            color: var(--text-muted);
+            transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-arrow {
+            transform: rotate(180deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            padding-left: 46px;
+        }
+        .faq-answer-inner {
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .faq-answer-inner p {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+        .faq-answer-inner p:last-child {
+            margin-bottom: 0;
+        }
+        /* ========== 评论留言模块 ========== */
+        #section-comment {
+            padding: 100px 0;
+            background: var(--bg-deep);
+            position: relative;
+            z-index: 1;
+        }
+        .comment-wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 32px;
+        }
+        .comment-form-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            height: fit-content;
+        }
+        .comment-form-card input,
+        .comment-form-card textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 14px 16px;
+            font-size: 15px;
+            color: var(--text);
+            margin-bottom: 16px;
+            resize: none;
+            outline: none;
+            transition: var(--transition);
+        }
+        .comment-form-card input:focus,
+        .comment-form-card textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(217, 70, 239, 0.15);
+        }
+        .comment-form-card textarea {
+            height: 120px;
+        }
+        .comment-form-card button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .comment-form-card button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(217, 70, 239, 0.4);
+        }
+        .comment-list-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            height: 560px;
+            overflow-y: auto;
+        }
+        .comment-item {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 14px;
+            transition: var(--transition);
+        }
+        .comment-item:hover {
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+        .comment-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .comment-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .comment-nickname {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .comment-time {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-left: auto;
+        }
+        .comment-tag-row {
+            margin-bottom: 8px;
+        }
+        .comment-tag-row .tag {
+            font-size: 11px;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.06);
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+        .comment-content {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        .comment-footer {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .comment-footer .reply-btn {
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .comment-footer .reply-btn:hover {
+            color: var(--primary-light);
+        }
+        .comment-footer .like-btn i,
+        .comment-footer .reply-count i {
+            margin-right: 4px;
+        }
+        .comment-loadmore {
+            text-align: center;
+            padding: 20px 0 10px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        /* ========== 页脚 ========== */
+        .site-footer {
+            background: var(--bg-deep);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 40px 0;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .site-footer p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+        .site-footer .footer-divider {
+            width: 32px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 999px;
+            margin: 0 auto 16px;
+        }
+        /* ========== 响应式适配 ========== */
+        @media (max-width: 992px) {
+            .advantage-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .banner-content {
+                grid-template-columns: 1fr;
+                padding-top: 60px;
+            }
+            .banner {
+                height: auto;
+                min-height: auto;
+                padding: 100px 0 60px;
+            }
+            .banner-right {
+                margin-top: 40px;
+            }
+            .comment-wrap {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            .advantage-grid,
+            .video-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .banner h1 {
+                font-size: 32px;
+            }
+            .banner-desc {
+                font-size: 15px;
+            }
+            .monitor-window {
+                max-width: 100%;
+            }
+            .section-title h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 粒子背景Canvas -->
+    <canvas id="particle-canvas"></canvas>
+    <!-- ========== 固定导航栏 ========== -->
+    <header class="main-header">
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <span class="logo-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.2L20 8.5v7L12 20.3 4 15.5v-7l8-3.3z"/><path d="M12 6v12M12 6l-4 6h8l-4-6z"/></svg>
+                </span>
+                <span class="logo-text">有声<span>漫画</span></span>
+            </a>
+            <nav class="nav-menu">
+                <a href="#section-advantage">核心优势</a>
+                <a href="#section-video">精选视频</a>
+                <a href="#section-news">相关资讯</a>
+                <a href="#section-faq">常见问题</a>
+                <a href="#section-comment">留言</a>
+            </nav>
+        </div>
+    </header>
+    <!-- ========== 首屏Banner ========== -->
+    <section class="banner">
+        <div class="banner-content">
+            <div class="banner-left">
+                <span class="banner-tag"><i class="fas fa-bolt"></i> 全新上线 立即体验 <i class="fas fa-arrow-right"></i></span>
+                <h1>让漫画<span>开口说话</span>的沉浸体验</h1>
+                <p class="banner-desc">专业声优配音 + 原画级画质 + 环绕音效，打造全新形态的www.91@.com世界。</p>
+                <div class="banner-tags">
+                    <span># 国漫配音</span>
+                    <span># 日漫引进</span>
+                    <span># 广播剧</span>
+                    <span># 听漫</span>
+                </div>
+                <div class="banner-btns">
+                    <a href="#section-video" class="btn-primary"><i class="fas fa-play"></i> 立即试听</a>
+                    <a href="#section-advantage" class="btn-secondary"><i class="fas fa-info-circle"></i> 了解更多</a>
+                </div>
+            </div>
+            <div class="banner-right">
+                <div class="monitor-window">
+                    <div class="monitor-topbar">
+                        <span class="dot dot-red"></span>
+                        <span class="dot dot-yellow"></span>
+                        <span class="dot dot-green"></span>
+                    </div>
+                    <div class="monitor-body">
+                        <div class="monitor-left">
+                            <div class="app-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2z"/></svg></div>
+                            <div class="app-name">www.91@.com</div>
+                            <div class="app-sub">v2.0</div>
+                        </div>
+                        <div class="monitor-center">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8"/>
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="url(#grad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="60" transform="rotate(-90 50 50)">
+                                    <animateTransform attributeName="transform" type="rotate" from="-90 50 50" to="270 50 50" dur="3s" repeatCount="indefinite"/>
+                                </circle>
+                                <defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#D946EF"/><stop offset="100%" stop-color="#FBBF24"/></linearGradient></defs>
+                                <text x="50" y="54" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">76%</text>
+                            </svg>
+                        </div>
+                        <div class="monitor-right">
+                            <div class="data-item"><div class="data-label">播放量</div><div class="data-value">128.4<i class="fas fa-play"></i></div></div>
+                            <div class="data-item"><div class="data-label">作品数</div><div class="data-value">1,024</div></div>
+                            <div class="data-item"><div class="data-label">用户数</div><div class="data-value">56.8K</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 核心优势模块 ========== -->
+    <section id="section-advantage">
+        <div class="section-title">
+            <h2>核心<span>优势</span></h2>
+            <p>为什么千万漫迷选择我们</p>
+        </div>
+        <div class="advantage-grid">
+            <div class="advantage-card"><div class="advantage-icon"><i class="fas fa-headphones"></i></div><h3>声画同步沉浸</h3><p>专业配音与漫画画面完美同步，带来直击心灵的沉浸听漫感受。</p></div>
+            <div class="advantage-card"><div class="advantage-icon"><i class="fas fa-book-open"></i></div><h3>千部作品库</h3><p>覆盖国漫日漫、热血恋爱悬疑多题材，总有一款适合你。</p></div>
+            <div class="advantage-card"><div class="advantage-icon"><i class="fas fa-highlighter"></i></div><h3>原画级画质</h3><p>超清原画质细腻还原，每一根线条都清晰可见。</p></div>
+            <div class="advantage-card"><div class="advantage-icon"><i class="fas fa-microphone-alt"></i></div><h3>人气声优阵容</h3><p>集结国内外人气声优，用声音赋予角色全新灵魂。</p></div>
+            <div class="advantage-card"><div class="advantage-icon"><i class="fas fa-download"></i></div><h3>离线畅听</h3><p>支持作品离线下载，无惧流量限制，随时随地随心听。</p></div>
+            <div class="advantage-card"><div class="advantage-icon"><i class="fas fa-sync-alt"></i></div><h3>多端同步</h3><p>手机、平板、电脑无缝切换，进度自动同步不丢失。</p></div>
+        </div>
+    </section>
+    <!-- ========== 精选视频模块 ========== -->
+    <section id="section-video">
+        <div class="section-title">
+            <h2>精选<span>视频</span></h2>
+            <p>热门www.91@.com作品抢先看</p>
+        </div>
+        <div class="video-grid">
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#FF6B6B,#ee5a24)">
+                    <span class="category-tag"><i class="fas fa-fire"></i> 国漫</span>
+                    <span class="play-btn"><i class="fas fa-play"></i></span>
+                    <span class="video-duration">12:35</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">《一人之下》张楚岚声优配音现场</h3>
+                    <p class="video-desc">跟着声优老师一起走进录音棚，看张楚岚的经典台词是如何被现场演绎的。</p>
+                    <div class="video-meta"><span><i class="fas fa-play"></i> 78.2万</span><span><i class="fas fa-thumbs-up"></i> 1.2万</span></div>
+                    <div class="video-tags"><span class="tag tag-video">主推</span><span class="tag">声优</span><span class="tag">配音</span></div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#48c6ef,#2196F3)">
+                    <span class="category-tag"><i class="fas fa-fire"></i> 燃向</span>
+                    <span class="play-btn"><i class="fas fa-play"></i></span>
+                    <span class="video-duration">08:42</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">《镇魂街》热血燃向混剪</h3>
+                    <p class="video-desc">守护灵觉醒的瞬间，配乐与台词完美契合，燃到极致的声画盛宴。</p>
+                    <div class="video-meta"><span><i class="fas fa-play"></i> 56.7万</span><span><i class="fas fa-thumbs-up"></i> 8900</span></div>
+                    <div class="video-tags"><span class="tag tag-video">热门</span><span class="tag">燃向</span><span class="tag">混剪</span></div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#9b59b6,#8e44ad)">
+                    <span class="category-tag"><i class="fas fa-globe"></i> 日漫</span>
+                    <span class="play-btn"><i class="fas fa-play"></i></span>
+                    <span class="video-duration">15:20</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">《鬼灭之刃》中文配音版片段</h3>
+                    <p class="video-desc">炭治郎的内心独白配以强烈情感，中文配音版带来了全新的感染力。</p>
+                    <div class="video-meta"><span><i class="fas fa-play"></i> 89.3万</span><span><i class="fas fa-thumbs-up"></i> 1.5万</span></div>
+                    <div class="video-tags"><span class="tag tag-video">主推</span><span class="tag">中文配音</span></div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#2c3e50,#4ca1af)">
+                    <span class="category-tag"><i class="fas fa-skull"></i> 武侠</span>
+                    <span class="play-btn"><i class="fas fa-play"></i></span>
+                    <span class="video-duration">06:18</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">《镖人》刀客对决音效特辑</h3>
+                    <p class="video-desc">刀锋划过空气的音效与激昂配乐交织，一部属于硬核武侠的听觉盛宴。</p>
+                    <div class="video-meta"><span><i class="fas fa-play"></i> 32.1万</span><span><i class="fas fa-thumbs-up"></i> 5600</span></div>
+                    <div class="video-tags"><span class="tag">武侠</span><span class="tag">音效</span></div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#ff9a9e,#fad0c4)">
+                    <span class="category-tag"><i class="fas fa-heart"></i> 恋爱</span>
+                    <span class="play-btn"><i class="fas fa-play"></i></span>
+                    <span class="video-duration">09:56</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">《狐妖小红娘》涂山苏苏配音过程</h3>
+                    <p class="video-desc">声优如何演绎萌系少女涂山苏苏？答案就在这段剪辑里。</p>
+                    <div class="video-meta"><span><i class="fas fa-play"></i> 67.8万</span><span><i class="fas fa-thumbs-up"></i> 1.1万</span></div>
+                    <div class="video-tags"><span class="tag tag-video">热门</span><span class="tag">声优</span></div>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-thumbnail" style="background:linear-gradient(135deg,#43e97b,#38f9d7)">
+                    <span class="category-tag"><i class="fas fa-laugh"></i> 搞笑</span>
+                    <span class="play-btn"><i class="fas fa-play"></i></span>
+                    <span class="video-duration">11:04</span>
+                </div>
+                <div class="video-info">
+                    <h3 class="video-title">《大理寺日志》搞笑日常配音</h3>
+                    <p class="video-desc">萌猫少卿的日常逗趣配音，快乐源泉就藏在这些生动的台词里。</p>
+                    <div class="video-meta"><span><i class="fas fa-play"></i> 45.6万</span><span><i class="fas fa-thumbs-up"></i> 7600</span></div>
+                    <div class="video-tags"><span class="tag">搞笑</span><span class="tag">日常</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 相关资讯模块 ========== -->
+    <section id="section-news">
+        <div class="section-title">
+            <h2>相关资讯</h2>
+            <p>掌握www.91@.com行业最新动态</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="news-grid">
+            <div class="news-card">
+                <span class="news-date news-date-js" data-offset="3">2026-04-10</span>
+                <h3 class="news-title">www.91@.com行业迎来爆发期，市场规模突破新高</h3>
+                <p class="news-excerpt">据行业报告显示，2026年一季度www.91@.com市场规模环比增长45%，用户规模突破8000万，成为数字内容领域增速最快的赛道之一。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </div>
+            <div class="news-card">
+                <span class="news-date news-date-js" data-offset="8">2026-04-05</span>
+                <h3 class="news-title">国漫IP改编有声剧成新趋势，配音演员受关注</h3>
+                <p class="news-excerpt">越来越多国漫IP开始有声化改编，配音演员从幕后走向台前，粉丝经济带动声优产业快速升温。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </div>
+            <div class="news-card">
+                <span class="news-date news-date-js" data-offset="12">2026-04-01</span>
+                <h3 class="news-title">技术革新驱动www.91@.com画质与音效双重升级</h3>
+                <p class="news-excerpt">AI音频处理与高清渲染技术结合，大幅提升www.91@.com的音质清晰度和画面细腻度。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </div>
+            <div class="news-card">
+                <span class="news-date news-date-js" data-offset="18">2026-03-26</span>
+                <h3 class="news-title">年轻用户成www.91@.com主力军，碎片化场景需求增长</h3>
+                <p class="news-excerpt">19-30岁用户占比超六成，通勤、睡前、运动等碎片化场景成为主要收听场景。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </div>
+            <div class="news-card">
+                <span class="news-date news-date-js" data-offset="25">2026-03-19</span>
+                <h3 class="news-title">www.91@.com出海加速，中国文化IP走向世界</h3>
+                <p class="news-excerpt">多部国漫有声作品推出多语言版本，在东南亚与北美市场受到海外用户热捧。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </div>
+            <div class="news-card">
+                <span class="news-date news-date-js" data-offset="30">2026-03-14</span>
+                <h3 class="news-title">声优经济崛起，www.91@.com带动配音行业变革</h3>
+                <p class="news-excerpt">随着www.91@.com走红，配音演员的商业价值日益凸显，声优经纪、声音IP开发等新业态兴起。</p>
+                <a href="#" class="news-link">查看详情 →</a>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 常见问题 FAQ ========== -->
+    <section id="section-faq">
+        <div class="section-title">
+            <h2>常见问题</h2>
+            <p>关于www.91@.com的疑问，这里都有答案</p>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item active">
+                <div class="faq-question">
+                    <i class="fas fa-question-circle"></i> 《一人之下》张楚岚的配音声优是谁？
+                    <span class="faq-arrow"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer" style="max-height:500px">
+                    <div class="faq-answer-inner">
+                        <p>· 在动画及www.91@.com版中，张楚岚由知名配音演员夏侯落枫担任。</p>
+                        <p>· 他此前还为主角"冯宝宝"等热门国漫角色配过音。</p>
+                        <p>· 其用诙谐中带着一丝不羁的声线，精准还原了张楚岚的表面玩世不恭和内在深沉机智。</p>
+                        <p>· 夏侯落枫是圈内公认的"一人千声"配音演员，代表作横跨影视剧和动画领域。</p>
+                        <p>· 多位原作粉丝表示，听声音就能联想到张楚岚的经典表情动作。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-question-circle"></i> 《镖人》漫画适合改编成www.91@.com吗？
+                    <span class="faq-arrow"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>· 非常合适。《镖人》以刀刀见血的动作戏和硬核江湖气闻名，音频能放大打斗场面的冲击力。</p>
+                        <p>· 作品中粗粝的沙漠、风沙声、马蹄声等环境音效，在有声版中能极大增强沉浸感。</p>
+                        <p>· 主角刀马的冷峻人设与恰到好处的配音克制感十分契合。</p>
+                        <p>· 作者许先哲曾表示很期待作品能以声音形式呈现。</p>
+                        <p>· 实际有声化后口碑出色，被粉丝称为"戴着耳机看武侠"。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-question-circle"></i> 《鬼灭之刃》中文配音版为何受欢迎？
+                    <span class="faq-arrow"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>· 中文配音让不习惯读字幕的观众能更专注于画面与剧情。</p>
+                        <p>· 国内声优演绎炭治郎时加入了符合中文语境的语气助词，毫无违和感。</p>
+                        <p>· 配音团队刻意保留了日语原版中部分经典台词，形成"中为主、日点缀"的特殊听感。</p>
+                        <p>· 中文配音版的配乐和音效经过重新混音，更符合国内观众的听感偏好。</p>
+                        <p>· 这一点在广播剧和www.91@.com领域同样适用，也带动了日漫中配版热潮。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-question-circle"></i> 《狐妖小红娘》涂山苏苏的配音是如何完成的？
+                    <span class="faq-arrow"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>· 涂山苏苏由拥有童声特质、能够演绎软萌声线的配音演员刘校妤担任。</p>
+                        <p>· 录音时她会配合角色动作摆动身体，让声音更具灵动表现力。</p>
+                        <p>· 导演要求声线"既要有三分呆萌，又要带二分狡黠"，前后试音了多位声优。</p>
+                        <p>· 后期制作加入了细微的糖霜音效（类似踩雪地的声音）来配合苏苏的小碎步。</p>
+                        <p>· 这段演绎让苏苏被评为国产最受欢迎的萌系女主之一。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-question-circle"></i> 《镇魂街》的动画与www.91@.com有何不同？
+                    <span class="faq-arrow"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>· 动画版注重动作连贯性和动态运镜，而www.91@.com更强调配音情感和画面留白。</p>
+                        <p>· www.91@.com会保留漫画的原分镜，并叠加旁白和拟声词，形成"会动的漫画书"效果。</p>
+                        <p>· 动画版在关键战斗场景有完整音效设计，www.91@.com则用简约音效让用户脑补细节。</p>
+                        <p>· 两个版本配音演员不同，但都获得原作者许辰的认可。</p>
+                        <p>· 不少观众表示：先听www.91@.com，再追动画，会有"回忆补全"的奇妙体验。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <i class="fas fa-question-circle"></i> www.91@.com制作中音乐音效起什么作用？
+                    <span class="faq-arrow"><i class="fas fa-chevron-down"></i></span>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        <p>· 背景音乐是情绪引擎，在热血桥段使用鼓点密集的配乐，在恋爱桥段切换柔和钢琴曲。</p>
+                        <p>· 音效增强"漫画感"，比如角色夸张表情时会加入"铛"或"咻"的漫画拟声音效。</p>
+                        <p>· 环境音（下雨、街道、脚步声）能极大强化场景沉浸感。</p>
+                        <p>· 音乐音效的响度会为配音让路，确保台词的清晰度。</p>
+                        <p>· 专业团队会针对每一话单独定制音色基调，使长篇作品不产生听觉疲劳。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 评论留言模块 ========== -->
+    <section id="section-comment">
+        <div class="section-title">
+            <h2>用户留言</h2>
+            <p>听听来自漫迷的声音</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="comment-wrap">
+            <!-- 左侧发布留言表单区 -->
+            <div class="comment-form-card">
+                <input type="text" placeholder="你的昵称" maxlength="20">
+                <textarea placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+                <button><i class="fas fa-arrow-up"></i> 发布留言</button>
+            </div>
+            <!-- 右侧历史评论滚动列表区 -->
+            <div class="comment-list-card" id="commentList">
+                <div class="comment-loadmore" style="display:none;">向下滑动查看更多留言 <i class="fas fa-arrow-down"></i></div>
+            </div>
+        </div>
+    </section>
+    <!-- ========== 页脚版权 ========== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-divider"></div>
+            <p>© 2026 www.91@.com All Rights Reserved. 本站所有作品版权归原著作权人所有。</p>
+            <p><a href="#" style="color:var(--text-muted);">免责声明</a> · <a href="#" style="color:var(--text-muted);">用户协议</a> · <a href="#" style="color:var(--text-muted);">隐私政策</a></p>
+        </div>
+    </footer>
+    <!-- ========== JavaScript 逻辑 ========== -->
+    <script>
+        // ===== 粒子背景 =====
+        (function() {
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [];
+            const colors = ['rgba(217,70,239,', 'rgba(251,191,36,', 'rgba(255,255,255,'];
+            function init() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                particles = [];
+                const count = Math.min(60, Math.floor(width / 25));
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        r: Math.random() * 2 + 0.5,
+                        vx: (Math.random() - 0.5) * 0.4,
+                        vy: (Math.random() - 0.5) * 0.4,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        alpha: Math.random() * 0.4 + 0.1
+                    });
+                }
+            }
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color + p.alpha + ')';
+                    ctx.fill();
+                });
+                requestAnimationFrame(draw);
+            }
+            init();
+            draw();
+            window.addEventListener('resize', init);
+        })();
+        // ===== FAQ 手风琴交互 =====
+        (function() {
+            const items = document.querySelectorAll('.faq-item');
+            const answers = document.querySelectorAll('.faq-answer');
+            items.forEach((item, index) => {
+                const q = item.querySelector('.faq-question');
+                q.addEventListener('click', function() {
+                    const isActive = item.classList.contains('active');
+                    // 关闭所有
+                    items.forEach(i => i.classList.remove('active'));
+                    answers.forEach(a => a.style.maxHeight = '0px');
+                    // 如果之前不是active，则打开当前
+                    if (!isActive) {
+                        item.classList.add('active');
+                        const ans = item.querySelector('.faq-answer');
+                        ans.style.maxHeight = ans.scrollHeight + 'px';
+                    }
+                });
+            });
+        })();
+        // ===== 资讯日期动态生成（近90天） =====
+        (function() {
+            const now = new Date();
+            const dateSpans = document.querySelectorAll('.news-date-js');
+            dateSpans.forEach((span, index) => {
+                const offset = parseInt(span.dataset.offset || '0', 10);
+                const d = new Date(now - offset * 24 * 60 * 60 * 1000);
+                const year = d.getFullYear();
+                const month = String(d.getMonth() + 1).padStart(2, '0');
+                const day = String(d.getDate()).padStart(2, '0');
+                span.textContent = year + '-' + month + '-' + day;
+            });
+        })();
+        // ===== 评论数据生成 =====
+        (function() {
+            const comments = [
+                { nick: '漫迷小夏', tag: '热议', content: '这声优阵容真的绝了，张楚岚的配音好带感！', likes: 362, replies: 12 },
+                { nick: '声控少女', tag: '好评', content: '第一次听www.91@.com就上瘾了，太沉浸了吧', likes: 891, replies: 45 },
+                { nick: '漫评人老张', tag: '理性', content: '画质清晰度比想象中好很多，细节拉满', likes: 128, replies: 8 },
+                { nick: '二次元宅君', tag: '催更', content: '希望多上一些国漫作品，期待更多IP', likes: 534, replies: 30 },
+                { nick: '听漫达人', tag: '观点', content: '地铁上听www.91@.com太合适了，通勤必备', likes: 267, replies: 16 },
+                { nick: 'ACG控小K', tag: '精彩', content: '这个配音演员的声音好有磁性，爱了爱了', likes: 702, replies: 25 },
+                { nick: '漫画控阿哲', tag: '热议', content: '强烈推荐这部作品，音效和配乐都超赞', likes: 431, replies: 19 },
+                { nick: '声优粉小圆', tag: '好评', content: 'www.91@.com比看文字版更有代入感', likes: 298, replies: 14 },
+                { nick: '追漫少年', tag: '观点', content: '有些地方的配音处理得特别好，感情到位', likes: 654, replies: 22 },
+                { nick: '深夜听漫', tag: '讨论', content: '能不能增加倍速播放功能？想快点听完', likes: 87, replies: 40 },
+                { nick: '漫圈老司机', tag: '热议', content: '已经推荐给同学了，都问我在哪听的', likes: 345, replies: 18 },
+                { nick: '配音爱好者', tag: '好评', content: '这部作品的OP很好听，单曲循环了', likes: 233, replies: 9 },
+                { nick: '国漫复兴', tag: '催更', content: '希望增加下载功能，没网也能听', likes: 456, replies: 28 },
+                { nick: '日漫通', tag: '讨论', content: '更新速度再快点就好了，等不及了', likes: 178, replies: 21 },
+                { nick: '漫改剧迷', tag: '精彩', content: '弹幕氛围很好，大家都在讨论剧情', likes: 512, replies: 35 },
+                { nick: '有声书虫', tag: '理性', content: '有些台词改得比原著还精彩', likes: 99, replies: 6 },
+                { nick: '二次元观察者', tag: '观点', content: '第一次发现原来漫画还能这么听', likes: 342, replies: 17 },
+                { nick: '漫画家的小助手', tag: '好评', content: '这种形式真的很适合睡前放松', likes: 287, replies: 13 },
+                { nick: '声线控', tag: '热议', content: '希望更多冷门佳作也能声优化', likes: 389, replies: 20 },
+                { nick: '耳机党人', tag: '好评', content: '画质和声音都超乎预期，满分！', likes: 756, replies: 31 },
+                { nick: '刷漫狂魔', tag: '精彩', content: '背景音乐太有氛围感了，鸡皮疙瘩都起来了', likes: 482, replies: 26 },
+                { nick: '评论家阿莫', tag: '理性', content: '每个角色的声音都很有辨识度', likes: 214, replies: 10 },
+                { nick: '漫圈潜水员', tag: '催更', content: '催更！后面的剧情好想看', likes: 623, replies: 15 },
+                { nick: '颜控本控', tag: '好评', content: '配音演员的演技真的在线', likes: 401, replies: 11 },
+                { nick: '剧情党', tag: '讨论', content: '对比了一下日版，中配版也不输', likes: 355, replies: 24 },
+                { nick: '原著粉', tag: '热议', content: '这个平台的音质真的不错', likes: 290, replies: 7 },
+                { nick: '声画满分', tag: '精彩', content: '希望可以自定义音效开关', likes: 145, replies: 9 },
+                { nick: '漫霸君', tag: '好评', content: '已经安利给全宿舍了', likes: 478, replies: 33 },
+                { nick: '看板娘', tag: '观点', content: '听到感人的地方真的会哭', likes: 534, replies: 27 },
+                { nick: '漫展常客', tag: '热议', content: '打斗场面音效炸裂！', likes: 689, replies: 36 },
+                { nick: '宅家听漫', tag: '好评', content: '这种形式让漫画的受众变广了', likes: 321, replies: 14 },
+                { nick: '声控福利', tag: '讨论', content: '希望多平台同步更新', likes: 198, replies: 18 },
+                { nick: '漫评小能手', tag: '理性', content: '字幕和声音同步得很好', likes: 264, replies: 8 },
+                { nick: '听漫一族', tag: '精彩', content: '有些配角的声音也很有特色', likes: 312, replies: 12 },
+                { nick: '漫画老油条', tag: '热议', content: '逛漫展时听到这个，马上下载了', likes: 287, replies: 19 },
+                { nick: '新番追踪者', tag: '好评', content: '休息日躺着听一下午，太享受了', likes: 445, replies: 23 },
+                { nick: '声优情报站', tag: '催更', content: '希望增加评论区互动功能', likes: 178, replies: 15 },
+                { nick: '想养一只蓝胖', tag: '观点', content: '一些经典台词被配音演员演绎得很棒', likes: 367, replies: 21 },
+                { nick: '漫圈萌新', tag: '讨论', content: '节奏把控得很好，不会觉得拖沓', likes: 254, replies: 10 },
+                { nick: '傲娇音控', tag: '好评', content: '支持国产声优！他们值得被看到', likes: 823, replies: 42 },
+                { nick: '全勤听漫人', tag: '热议', content: '希望增加更多配音语言的版本', likes: 143, replies: 6 },
+                { nick: '星野迷', tag: '精彩', content: '已充值会员，支持优质内容', likes: 376, replies: 20 },
+                { nick: '漫游天下', tag: '理性', content: '和朋友一起听，讨论剧情更开心', likes: 289, replies: 17 },
+                { nick: '番剧猎人', tag: '热议', content: '音效细节很到位，脚步声都有区分', likes: 431, replies: 13 },
+                { nick: '声之形', tag: '好评', content: '画风配上声音，感觉像看动画电影', likes: 758, replies: 38 },
+                { nick: '漫语者', tag: '观点', content: '有的段落重复听了好几遍', likes: 302, replies: 11 },
+                { nick: '听风者', tag: '讨论', content: '期待下一季的制作', likes: 567, replies: 29 },
+                { nick: '漫缘小筑', tag: '好评', content: '这个平台的作品质量都很高', likes: 398, replies: 16 },
+                { nick: '千本樱', tag: '催更', content: '不小心熬夜听到三点...', likes: 245, replies: 22 },
+                { nick: '音漫同好', tag: '热议', content: '做家务时听这个太合适了', likes: 412, replies: 18 },
+            ];
+            // 排序：按likes随机时间戳（近30天）
+            const now = Date.now();
+            const list = comments.map((c, i) => {
+                const ts = now - Math.floor(Math.random() * 30 * 24 * 3600 * 1000);
+                return { ...c, ts };
+            }).sort((a, b) => b.ts - a.ts);
+            const container = document.getElementById('commentList');
+            const tagPool = ['热议', '理性', '热门', '观点', '精彩', '讨论', '催更', '好评'];
+            const tagIcons = ['🔥', '💡', '⭐', '👀', '✨', '💬', '⏰', '👍'];
+            list.forEach((c, idx) => {
+                const d = new Date(c.ts);
+                const dateStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2,
+                    '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+                const tagIdx = tagPool.indexOf(c.tag);
+                const tagIcon = tagIcons[tagIdx >= 0 ? tagIdx : 0];
+                const likes = Math.floor(Math.random() * 1000);
+                const replies = Math.floor(Math.random() * 50);
+                const el = document.createElement('div');
+                el.className = 'comment-item';
+                el.innerHTML = `
+                    <div class="comment-head">
+                        <div class="comment-avatar">${c.nick.charAt(0)}</div>
+                        <div class="comment-nickname">${c.nick}</div>
+                        <div class="comment-time">${dateStr}</div>
+                    </div>
+                    <div class="comment-tag-row"><span class="tag">${tagIcon} ${c.tag}</span></div>
+                    <p class="comment-content">${c.content}</p>
+                    <div class="comment-footer">
+                        <span class="reply-btn"><i class="fas fa-comment"></i> 回复</span>
+                        <span class="like-btn"><i class="fas fa-thumbs-up"></i> ${likes}</span>
+                        <span class="reply-count"><i class="fas fa-comment-dots"></i> ${replies}</span>
+                    </div>
+                `;
+                container.appendChild(el);
+            });
+            // 底部提示
+            const loadMore = document.createElement('div');
+            loadMore.className = 'comment-loadmore';
+            loadMore.innerHTML = '向下滑动查看更多留言 <i class="fas fa-arrow-down"></i>';
+            container.appendChild(loadMore);
+        })();
+    </script>
+    <!-- ========== 结构化数据 JSON-LD ========== -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [{
+                "@type": "FAQPage",
+                "mainEntity": [{
+                    "@type": "Question",
+                    "name": "《一人之下》张楚岚的配音声优是谁？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "在动画及www.91@.com版中，张楚岚由知名配音演员夏侯落枫担任。他此前还为主角冯宝宝等热门国漫角色配过音，用诙谐中带着一丝不羁的声线精准还原了张楚岚的表面玩世不恭和内在深沉机智。夏侯落枫是圈内公认的一人千声配音演员，代表作横跨影视剧和动画领域。多位原作粉丝表示，听声音就能联想到张楚岚的经典表情动作。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "《镖人》漫画适合改编成www.91@.com吗？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "非常合适。《镖人》以刀刀见血的动作戏和硬核江湖气闻名，音频能放大打斗场面的冲击力。作品中粗粝的沙漠、风沙声、马蹄声等环境音效，在有声版中能极大增强沉浸感。主角刀马的冷峻人设与恰到好处的配音克制感十分契合。作者许先哲曾表示很期待作品能以声音形式呈现。实际有声化后口碑出色，被粉丝称为戴着耳机看武侠。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "《鬼灭之刃》中文配音版为何受欢迎？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "中文配音让不习惯读字幕的观众能更专注于画面与剧情。国内声优演绎炭治郎时加入了符合中文语境的语气助词，毫无违和感。配音团队刻意保留了日语原版中部分经典台词，形成中为主、日点缀的特殊听感。中文配音版的配乐和音效经过重新混音，更符合国内观众的听感偏好。这一点在广播剧和www.91@.com领域同样适用。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "《狐妖小红娘》涂山苏苏的配音是如何完成的？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "涂山苏苏由拥有童声特质、能够演绎软萌声线的配音演员刘校妤担任。录音时她会配合角色动作摆动身体，让声音更具灵动表现力。导演要求声线既要有三分呆萌，又要带二分狡黠，前后试音了多位声优。后期制作加入了细微的糖霜音效来配合苏苏的小碎步。这段演绎让苏苏被评为国产最受欢迎的萌系女主之一。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "《镇魂街》的动画与www.91@.com有何不同？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "动画版注重动作连贯性和动态运镜，而www.91@.com更强调配音情感和画面留白。www.91@.com会保留漫画的原分镜，并叠加旁白和拟声词，形成会动的漫画书效果。动画版在关键战斗场景有完整音效设计，www.91@.com则用简约音效让用户脑补细节。两个版本配音演员不同，但都获得原作者认可。"
+                    }
+                }, {
+                    "@type": "Question",
+                    "name": "www.91@.com制作中音乐音效起什么作用？",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "背景音乐是情绪引擎，在热血桥段使用鼓点密集的配乐，在恋爱桥段切换柔和钢琴曲。音效增强漫画感，比如角色夸张表情时会加入漫画拟声音效。环境音能极大强化场景沉浸感。音乐音效的响度会为配音让路，确保台词的清晰度。专业团队会针对每一话单独定制音色基调，使长篇作品不产生听觉疲劳。"
+                    }
+                }]
+            }, {
+                "@type": "VideoObject",
+                "name": "《一人之下》张楚岚声优配音现场",
+                "description": "跟着声优老师一起走进录音棚，看张楚岚的经典台词是如何被现场演绎的。",
+                "thumbnailUrl": "https://example.com/img/video1.jpg",
+                "uploadDate": "2026-03-18",
+                "duration": "PT12M35S"
+            }, {
+                "@type": "VideoObject",
+                "name": "《镇魂街》热血燃向混剪",
+                "description": "守护灵觉醒的瞬间，配乐与台词完美契合，燃到极致的声画盛宴。",
+                "thumbnailUrl": "https://example.com/img/video2.jpg",
+                "uploadDate": "2026-03-22",
+                "duration": "PT8M42S"
+            }, {
+                "@type": "VideoObject",
+                "name": "《鬼灭之刃》中文配音版片段",
+                "description": "炭治郎的内心独白配以强烈情感，中文配音版带来了全新的感染力。",
+                "thumbnailUrl": "https://example.com/img/video3.jpg",
+                "uploadDate": "2026-03-25",
+                "duration": "PT15M20S"
+            }, {
+                "@type": "VideoObject",
+                "name": "《镖人》刀客对决音效特辑",
+                "description": "刀锋划过空气的音效与激昂配乐交织，一部属于硬核武侠的听觉盛宴。",
+                "thumbnailUrl": "https://example.com/img/video4.jpg",
+                "uploadDate": "2026-03-28",
+                "duration": "PT6M18S"
+            }, {
+                "@type": "VideoObject",
+                "name": "《狐妖小红娘》涂山苏苏配音过程",
+                "description": "声优如何演绎萌系少女涂山苏苏？答案就在这段剪辑里。",
+                "thumbnailUrl": "https://example.com/img/video5.jpg",
+                "uploadDate": "2026-04-01",
+                "duration": "PT9M56S"
+            }, {
+                "@type": "VideoObject",
+                "name": "《大理寺日志》搞笑日常配音",
+                "description": "萌猫少卿的日常逗趣配音，快乐源泉就藏在这些生动的台词里。",
+                "thumbnailUrl": "https://example.com/img/video6.jpg",
+                "uploadDate": "2026-04-05",
+                "duration": "PT11M4S"
+            }, {
+                "@type": "Article",
+                "headline": "www.91@.com行业迎来爆发期，市场规模突破新高",
+                "datePublished": "2026-04-10",
+                "description": "据行业报告显示，2026年一季度www.91@.com市场规模环比增长45%，用户规模突破8000万。",
+                "author": { "@type": "Organization", "name": "www.91@.com产业研究中心" }
+            }, {
+                "@type": "Article",
+                "headline": "国漫IP改编有声剧成新趋势，配音演员受关注",
+                "datePublished": "2026-04-05",
+                "description": "越来越多国漫IP开始有声化改编，配音演员从幕后走向台前。",
+                "author": { "@type": "Organization", "name": "声优行业观察" }
+            }, {
+                "@type": "Article",
+                "headline": "技术革新驱动www.91@.com画质与音效双重升级",
+                "datePublished": "2026-04-01",
+                "description": "AI音频处理与高清渲染技术结合，提升www.91@.com的音质和画面细腻度。",
+                "author": { "@type": "Organization", "name": "数字内容科技" }
+            }, {
+                "@type": "Article",
+                "headline": "年轻用户成www.91@.com主力军，碎片化场景需求增长",
+                "datePublished": "2026-03-26",
+                "description": "19-30岁用户占比超六成，通勤、睡前、运动等场景成为主要收听场景。",
+                "author": { "@type": "Organization", "name": "用户行为研究院" }
+            }, {
+                "@type": "Article",
+                "headline": "www.91@.com出海加速，中国文化IP走向世界",
+                "datePublished": "2026-03-19",
+                "description": "多部国漫有声作品推出多语言版本，在海外市场受到热捧。",
+                "author": { "@type": "Organization", "name": "文化出海观察" }
+            }, {
+                "@type": "Article",
+                "headline": "声优经济崛起，www.91@.com带动配音行业变革",
+                "datePublished": "2026-03-14",
+                "description": "配音演员商业价值日益凸显，声优经纪、声音IP开发等新业态兴起。",
+                "author": { "@type": "Organization", "name": "声音经济研究所" }
+            }]
+        }
+    </script>
+</body>
+</html>
